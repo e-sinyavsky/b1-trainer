@@ -1,17 +1,14 @@
 /* Страница урока и «Основы». */
 
 .lesson-intro p {
-  font-size: 18px;
-}
-
-.lesson-section p {
-  margin-bottom: 10px;
+  font-size: 19px;
 }
 
 .key-question {
-  margin: 18px 0;
+  margin: 14px 0;
   font-size: 19px;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 /* Английская фраза и перевод под ней */
@@ -22,12 +19,14 @@
 }
 
 .phrase__en {
-  font-family: var(--font-english);
   font-size: 19px;
+  font-weight: 550;
+  line-height: 1.5;
 }
 
 .phrase__ru {
   color: var(--color-muted);
+  font-size: 16px;
 }
 
 .examples,
@@ -37,63 +36,125 @@
   list-style: none;
 }
 
-.examples li {
-  margin-bottom: 10px;
-  padding: 3px 0 3px 14px;
-  border-left: 3px solid var(--color-border);
-}
-
-.corrections li {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--color-border);
+.examples {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
 }
 
 .comparison {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-bottom: 12px;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 16px;
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .comparison > * {
-  padding: 14px 16px;
-}
-
-.comparison > * + * {
-  border-left: 1px solid var(--color-border);
+  padding: 18px 20px;
+  background: var(--color-surface);
 }
 
 @media (max-width: 560px) {
   .comparison {
-    grid-template-columns: 1fr;
-  }
-
-  .comparison > * + * {
-    border-top: 1px solid var(--color-border);
-    border-left: 0;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-.steps,
-.summary-notes {
+.corrections li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.corrections .phrase__en {
+  position: relative;
+  padding-left: 28px;
+}
+
+.corrections .phrase__en::before {
+  position: absolute;
+  left: 0;
+  font-weight: 800;
+}
+
+.corrections .is-wrong::before {
+  content: "✕" / "";
+}
+
+.corrections .is-correct::before {
+  content: "✓" / "";
+}
+
+.corrections .phrase__ru {
+  margin-top: 4px;
+  padding-left: 28px;
+}
+
+/* Шаги решения: маленькая линия со станциями */
+
+.steps {
   margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  max-width: var(--text-width);
+  padding: 2px 0 18px 46px;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--on-line);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 30px;
+  text-align: center;
+}
+
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  bottom: -15px;
+  left: 12px;
+  width: 6px;
+  background: var(--line);
+}
+
+.summary-notes {
+  margin: 20px 0 0;
   padding-left: 22px;
 }
 
-.steps li,
 .summary-notes li {
   max-width: var(--text-width);
   margin-bottom: 8px;
 }
 
-.summary-notes {
-  margin-top: 16px;
+.summary-notes li::marker {
+  color: var(--line);
 }
 
 .terms dt {
-  margin-top: 16px;
-  font-weight: 600;
+  margin-top: 20px;
+  font-size: 19px;
+  font-weight: 700;
 }
 
 .terms dd {

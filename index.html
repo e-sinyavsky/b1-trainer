@@ -2,36 +2,53 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Тренажёр B1</title>
     <meta
       name="description"
       content="Английская грамматика уровня B1: уроки с примерами, задания с пояснениями, повторение ошибок и тест на время."
     />
     <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101216" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/home.css" />
     <link rel="stylesheet" href="css/lesson.css" />
     <link rel="stylesheet" href="css/question.css" />
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
     <header class="site-header">
-      <nav class="site-nav container" aria-label="Разделы">
+      <nav class="site-nav" aria-label="Разделы">
         <a class="site-nav__logo" href="#home">Тренажёр B1</a>
-        <a class="site-nav__link" href="#home" data-section="home">Темы</a>
-        <a class="site-nav__link" href="#basics" data-section="basics">Основы</a>
-        <a class="site-nav__link" href="#helper" data-section="helper">Что выбрать?</a>
-        <a class="site-nav__link" href="#mistakes" data-section="mistakes"
-          >Ошибки <span id="mistakes-count"></span
-        ></a>
-        <a class="site-nav__link" href="#test" data-section="test">Тест</a>
+        <a class="site-nav__link" href="#home" data-section="home">
+          <svg class="site-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10l5 6-5 6H4" /><circle cx="8" cy="6" r="2" /><circle cx="8" cy="18" r="2" /></svg>
+          Темы
+        </a>
+        <a class="site-nav__link" href="#basics" data-section="basics">
+          <svg class="site-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v14M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2z" /></svg>
+          Основы
+        </a>
+        <a class="site-nav__link" href="#helper" data-section="helper">
+          <svg class="site-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13 5 6M12 13l7-7M5 11V6h5M19 11V6h-5" /></svg>
+          Что выбрать?
+        </a>
+        <a class="site-nav__link" href="#mistakes" data-section="mistakes">
+          <svg class="site-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500M4 4v4.500h4.500" /></svg>
+          Ошибки
+          <span class="site-nav__count" id="mistakes-count"></span>
+        </a>
+        <a class="site-nav__link" href="#test" data-section="test">
+          <svg class="site-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.500 2M9 2h6" /></svg>
+          Тест
+        </a>
       </nav>
     </header>
-    <main id="app" class="page container" tabindex="-1">
+    <main id="app" class="page" tabindex="-1">
       <noscript>Для работы тренажёра включите JavaScript.</noscript>
     </main>
   </body>

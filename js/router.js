@@ -26,20 +26,24 @@ const TOPIC_PAGES = {
   quiz: renderQuiz,
 };
 
-/** Возвращает раздел меню и функцию отрисовки. Неизвестный адрес ведёт на главную. */
+/** Возвращает страницу, раздел меню и функцию отрисовки. Неизвестный адрес ведёт на главную. */
 function resolve(hash) {
   const [page, topicId] = hash.slice(1).split("-");
   const topic = getTopic(topicId);
   if (Object.hasOwn(TOPIC_PAGES, page) && topic) {
-    return { section: "home", show: (root) => TOPIC_PAGES[page](root, topic) };
+    return { page, section: "home", day: topic.day, show: (root) => TOPIC_PAGES[page](root, topic) };
   }
   const section = Object.hasOwn(PAGES, page) ? page : "home";
-  return { section, show: (root) => PAGES[section](root) };
+  return { page: section, section, show: (root) => PAGES[section](root) };
 }
 
 export function startRouter(root) {
   function navigate() {
-    const { section, show } = resolve(location.hash);
+    const { page, section, day, show } = resolve(location.hash);
+    root.dataset.page = page;
+    // День задаёт цвет линии, см. css/tokens.css.
+    if (day) root.dataset.day = day;
+    else delete root.dataset.day;
     for (const link of findAll(document, "[data-section]")) {
       if (link.dataset.section === section) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");

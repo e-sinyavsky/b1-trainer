@@ -1,5 +1,6 @@
 /** Тест на время: старт, вопросы без подсказок, результат с разбором. */
 
+import { banner } from "../components/banner.js";
 import { confirmDialog } from "../components/confirm-dialog.js";
 import {
   focusFirstInput,
@@ -46,16 +47,15 @@ function renderStart(root) {
   render(
     root,
     html`
-      <h1>Тест на время</h1>
-      <p>
-        ${TOPICS.length * TEST_QUESTIONS_PER_TOPIC} вопроса, по два на каждую тему, ${TEST_MINUTES}
-        минут. Ответы и пояснения будут в конце.
-      </p>
+      ${banner({
+        title: "Тест на время",
+        text: `${TOPICS.length * TEST_QUESTIONS_PER_TOPIC} вопроса, по два на каждую тему, ${TEST_MINUTES} минут. Ответы и пояснения будут в конце.`,
+        actions: html`<button class="button button--primary" data-start>Начать</button>`,
+      })}
       <p class="muted">
         Это проверка грамматики. Чтение, аудирование, письмо и говорение тренируйте на официальных
         пробных вариантах вашего экзамена.
       </p>
-      <div class="actions"><button class="button button--primary" data-start>Начать</button></div>
       ${lastTests.length > 0 && history(lastTests)}
     `,
   );
@@ -78,13 +78,13 @@ function renderQuestion(root) {
         <span>Осталось <span data-clock>${formatClock(secondsLeft())}</span></span>
       </div>
       ${progressBar(index, questions.length)}
-      <form class="sheet">
+      <form>
         ${questionBody(question, { options: options[index], response: responses[index] })}
         <div class="actions">
           <button class="button button--primary" data-submit>
             ${isLast ? "Завершить тест" : "Дальше"}
           </button>
-          ${index > 0 && html`<button type="button" class="button" data-back>Назад</button>`}
+          ${index > 0 && html`<button type="button" class="button button--quiet" data-back>Назад</button>`}
         </div>
       </form>
     `,
@@ -137,20 +137,22 @@ function renderResult(root) {
   render(
     root,
     html`
-      <h1>${results.length - wrong.length} из ${results.length}</h1>
-      <p>
-        ${weakTopics.length
+      ${banner({
+        isScore: true,
+        label: "Результат теста",
+        title: `${results.length - wrong.length} из ${results.length}`,
+        text: weakTopics.length
           ? "Повторите темы, где были ошибки. Остальные можно пройти быстро."
-          : "Без ошибок. Переходите к пробным вариантам экзамена."}
-      </p>
-      <div class="actions">
-        ${weakTopics.length
-          ? html`<a class="button button--primary" href="#topic-${weakTopics[0].id}">
-              Начать с первой темы
-            </a>`
-          : html`<a class="button button--primary" href="#home">К темам</a>`}
-        <button class="button" data-again>Новый тест</button>
-      </div>
+          : "Без ошибок. Переходите к пробным вариантам экзамена.",
+        actions: html`
+          ${weakTopics.length
+            ? html`<a class="button button--primary" href="#topic-${weakTopics[0].id}">
+                Начать с первой темы
+              </a>`
+            : html`<a class="button button--primary" href="#home">К темам</a>`}
+          <button class="button" data-again>Новый тест</button>
+        `,
+      })}
       ${weakTopics.length > 0 &&
       html`
         <h2>Что повторить</h2>
@@ -159,6 +161,7 @@ function renderResult(root) {
             href: `#topic-${topic.id}`,
             name: topic.name,
             score: `ошибок: ${mistakesIn(topic)}`,
+            day: topic.day,
           })),
         )}
         <h2>Разбор ошибок</h2>

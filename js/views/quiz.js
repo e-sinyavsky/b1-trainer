@@ -1,5 +1,6 @@
 /** Тренировка одной темы и её результат. */
 
+import { banner } from "../components/banner.js";
 import { runPractice } from "../components/practice.js";
 import { mistakeReview } from "../components/question.js";
 import { PASS_SCORE, QUIZ_SIZE } from "../config.js";
@@ -31,16 +32,18 @@ function renderResult(root, topic, right, wrong) {
   render(
     root,
     html`
-      <h1>${right} из ${QUIZ_SIZE}: ${passed ? "тема пройдена" : "тему стоит повторить"}</h1>
-      <p>
-        ${passed
-          ? "Попробуйте вслух сказать три примера о себе по этой теме."
-          : `Перечитайте таблицу и пройдите ещё раз. Для зачёта нужно ${PASS_SCORE}.`}
-      </p>
-      <div class="actions">
-        <a class="button button--primary" href="${href}">${label}</a>
-        <button class="button" data-again>Ещё раз</button>
-      </div>
+      ${banner({
+        isScore: true,
+        label: topic.name,
+        title: `${right} из ${QUIZ_SIZE}`,
+        text: passed
+          ? "Тема пройдена. Попробуйте вслух сказать три примера о себе по этой теме."
+          : `Тему стоит повторить. Перечитайте таблицу и пройдите ещё раз. Для зачёта нужно ${PASS_SCORE}.`,
+        actions: html`
+          <a class="button button--primary" href="${href}">${label}</a>
+          <button class="button" data-again>Ещё раз</button>
+        `,
+      })}
       ${wrong.length > 0 && [html`<h2>Ваши ошибки</h2>`, mistakeReview(wrong)]}
     `,
   );

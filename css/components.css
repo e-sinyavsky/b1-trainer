@@ -3,114 +3,145 @@
 /* Кнопки */
 
 .button {
-  display: inline-block;
-  padding: 10px 18px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-surface);
-  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 10px 22px;
+  border: 2px solid var(--color-control);
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
   font: inherit;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
 .button:hover {
-  border-color: var(--color-accent);
+  border-color: currentcolor;
 }
 
 .button--primary {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font-weight: 600;
+  border-color: transparent;
+  background: var(--color-text);
+  color: var(--color-page);
 }
 
 .button--primary:hover {
-  filter: brightness(1.08);
+  border-color: transparent;
+  opacity: 0.88;
+}
+
+/* Второстепенное действие рядом с вариантами ответа */
+.button--quiet {
+  border-color: transparent;
+  background: var(--color-surface);
 }
 
 .button--link {
+  min-height: 44px;
   padding: 4px 0;
   border: 0;
-  background: none;
-  color: var(--color-accent);
+  color: var(--color-muted);
+  font-weight: 400;
   text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-/* Совет на главной */
-
-.next-step {
+  gap: 12px;
   margin-top: 22px;
-  padding: 20px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-surface);
 }
 
-.next-step h2 {
-  margin-top: 0;
+@media (max-width: 480px) {
+  .actions .button:not(.button--link) {
+    flex: 1 1 100%;
+  }
+
+  .actions .button--quiet:not(.button--link) {
+    flex: 1 1 0;
+  }
 }
 
-.next-step p {
-  margin-bottom: 0;
-}
-
-/* Список тем */
+/* Список тем: станции на линии. Закрашенная станция пройдена. */
 
 .topic-list {
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--color-border);
   list-style: none;
 }
 
+.topic-list li {
+  position: relative;
+}
+
+/* Отрезок линии до следующей станции */
+.topic-list--route li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: -24px;
+  left: 8px;
+  width: 6px;
+  background: var(--line);
+}
+
 .topic-list__link {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 4px;
-  border-bottom: 1px solid var(--color-border);
-  color: inherit;
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 0 14px;
+  min-height: 48px;
+  padding: 11px 0;
   text-decoration: none;
 }
 
-.topic-list__link:hover .topic-list__name {
-  color: var(--color-accent);
+.topic-list__stop {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border: 4px solid var(--line);
+  border-radius: 50%;
+  background: var(--color-page);
 }
 
-.topic-list__text {
-  flex: 1;
-  min-width: 0;
+.topic-list__stop.is-passed {
+  background: var(--color-text);
+  border-color: var(--color-text);
 }
 
 .topic-list__name {
   display: block;
-  font-weight: 600;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.topic-list__link:hover .topic-list__name {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .topic-list__gist {
   display: block;
+  margin-top: 2px;
   color: var(--color-muted);
   font-size: 15px;
+  line-height: 1.4;
 }
 
 .topic-list__score {
-  color: var(--color-muted);
   font-size: 15px;
   font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  line-height: 1.6;
   white-space: nowrap;
-}
-
-.topic-list__score.is-passed {
-  color: var(--color-correct);
-  font-weight: 600;
 }
 
 /* Таблицы */
@@ -120,66 +151,109 @@
 }
 
 .table-scroll--words {
-  margin-block: 16px;
+  margin-block: 20px;
 }
 
 .table {
   width: 100%;
-  border: 1px solid var(--color-border);
   border-collapse: collapse;
-  background: var(--color-surface);
+  line-height: 1.45;
 }
 
 .table th,
 .table td {
-  padding: 11px 14px;
+  padding: 10px 16px 10px 0;
   border-bottom: 1px solid var(--color-border);
   text-align: left;
   vertical-align: top;
 }
 
 .table th {
+  border-bottom: 4px solid var(--line);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.table--summary td:nth-child(2),
+.table--forms td:first-child,
+.table--words td:first-child {
+  font-weight: 700;
+}
+
+.table__translation {
+  display: block;
   color: var(--color-muted);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 400;
 }
 
-.table--summary td:nth-child(2) {
-  font-weight: 600;
+.table--words td.is-russian:not(:first-child) {
+  color: var(--color-muted);
 }
 
-.table--summary td:nth-child(3) {
-  font-family: var(--font-english);
-}
-
-.table--forms {
-  min-width: 520px;
-}
-
-.table--forms td:not(:first-child) {
-  font-family: var(--font-english);
-}
-
-.table--words td {
-  padding-block: 7px;
-}
-
-.table--words td:not(.is-russian) {
-  font-family: var(--font-english);
-}
-
-.table--words td:first-child:not(.is-russian) {
-  font-weight: 600;
-}
-
-@media (max-width: 520px) {
-  .table th,
-  .table td {
-    padding: 9px 10px;
+@media (max-width: 560px) {
+  .table {
+    font-size: 16px;
   }
 
+  .table th,
+  .table td {
+    padding-right: 10px;
+  }
+
+  .table--words {
+    font-size: 15px;
+  }
+
+  .table--words th,
   .table--words td {
-    padding-block: 7px;
+    padding-right: 8px;
+  }
+
+  .table--words th:last-child,
+  .table--words td:last-child {
+    padding-right: 0;
+  }
+
+  /* Широкие таблицы на телефоне: каждая строка отдельным блоком с подписями */
+  .table--summary thead,
+  .table--forms thead {
+    display: none;
+  }
+
+  .table--summary tr,
+  .table--forms tr {
+    display: block;
+    padding-block: 14px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .table--summary tr:first-child,
+  .table--forms tr:first-child {
+    border-top: 4px solid var(--line);
+  }
+
+  .table--summary td,
+  .table--forms td {
+    display: block;
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .table--summary td:nth-child(3) {
+    color: var(--color-muted);
+  }
+
+  .table--forms td:not(:first-child) {
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+  }
+
+  .table--forms td:not(:first-child)::before {
+    content: attr(data-label);
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.7;
   }
 }
 
@@ -187,31 +261,41 @@
 
 .dialog {
   max-width: min(420px, calc(100vw - 32px));
-  padding: 22px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-surface);
+  padding: 24px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--color-page);
   color: var(--color-text);
 }
 
+.dialog p {
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
 .dialog::backdrop {
-  background: rgb(0 0 0 / 45%);
+  background: rgb(0 0 0 / 60%);
 }
 
 /* Поиск */
 
 .search {
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
+  font-weight: 650;
 }
 
 .search__input {
-  max-width: 100%;
-  margin-left: 8px;
-  padding: 8px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-surface);
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  min-height: 50px;
+  margin-top: 6px;
+  padding: 8px 16px;
+  border: 2px solid var(--color-control);
+  border-radius: var(--radius);
+  background: var(--color-page);
   color: inherit;
   font: inherit;
 }
@@ -219,6 +303,35 @@
 /* Путь в разделе «Что выбрать?» */
 
 .breadcrumbs {
-  padding-left: 20px;
+  margin: 0 0 24px;
+  padding: 0;
   color: var(--color-muted);
+  list-style: none;
+}
+
+.breadcrumbs li {
+  position: relative;
+  padding: 0 0 12px 30px;
+}
+
+.breadcrumbs li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-text);
+}
+
+.breadcrumbs li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: -8px;
+  left: 6px;
+  width: 4px;
+  background: var(--color-text);
 }

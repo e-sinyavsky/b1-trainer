@@ -1,7 +1,8 @@
 /** Урок: объяснение темы от сути до короткой шпаргалки. */
 
+import { banner } from "../components/banner.js";
 import { formsTable, summaryTable, wordsTable } from "../components/tables.js";
-import { QUIZ_SIZE } from "../config.js";
+import { DAYS, QUIZ_SIZE } from "../config.js";
 import { html, render, rich } from "../lib/html.js";
 
 const paragraphs = (texts) => texts.map((text) => html`<p>${rich(text)}</p>`);
@@ -63,10 +64,15 @@ export function renderTopic(root, topic) {
   render(
     root,
     html`
-      <h1>${topic.name}</h1>
-      <p><a href="#quiz-${topic.id}">Уже знаю, сразу к заданиям</a></p>
+      ${banner({
+        label: DAYS.find(({ day }) => day === topic.day).title,
+        title: topic.name,
+        text: ["Главный вопрос: ", topic.keyQuestion],
+        actions: html`
+          <a class="button button--primary" href="#quiz-${topic.id}">Уже знаю, сразу к заданиям</a>
+        `,
+      })}
       <div class="lesson-intro">${paragraphs(lesson.intro)}</div>
-      <p class="key-question">Главный вопрос: ${topic.keyQuestion}</p>
 
       ${lesson.sections.map(section)}
       ${lesson.forms && [html`<h2>Как построить</h2>`, formsTable(lesson.forms)]}

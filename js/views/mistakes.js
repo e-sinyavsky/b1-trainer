@@ -1,5 +1,6 @@
 /** Повторение вопросов, на которые пользователь ответил неверно. */
 
+import { banner } from "../components/banner.js";
 import { runPractice } from "../components/practice.js";
 import { mistakeReview } from "../components/question.js";
 import { topicList } from "../components/topic-list.js";
@@ -23,9 +24,11 @@ function renderEmpty(root) {
   render(
     root,
     html`
-      <h1>Ошибок нет</h1>
-      <p>Здесь появятся вопросы, на которые вы ответите неверно в темах и в тесте.</p>
-      <div class="actions"><a class="button button--primary" href="#home">К темам</a></div>
+      ${banner({
+        title: "Ошибок нет",
+        text: "Здесь появятся вопросы, на которые вы ответите неверно в темах и в тесте.",
+        actions: html`<a class="button button--primary" href="#home">К темам</a>`,
+      })}
     `,
   );
 }
@@ -35,12 +38,16 @@ function renderResult(root, total, right, wrong) {
   render(
     root,
     html`
-      <h1>Исправлено ${right} из ${total}</h1>
-      <p>${left ? `Осталось в списке: ${left}.` : "Список ошибок пуст."}</p>
-      <div class="actions">
-        <a class="button button--primary" href="#home">К темам</a>
-        ${left > 0 && html`<button class="button" data-again>К списку ошибок</button>`}
-      </div>
+      ${banner({
+        isScore: true,
+        label: "Исправлено",
+        title: `${right} из ${total}`,
+        text: left ? `Осталось в списке: ${left}.` : "Список ошибок пуст.",
+        actions: html`
+          <a class="button button--primary" href="#home">К темам</a>
+          ${left > 0 && html`<button class="button" data-again>К списку ошибок</button>`}
+        `,
+      })}
       ${wrong.length > 0 && [html`<h2>Ещё не получилось</h2>`, mistakeReview(wrong)]}
     `,
   );
@@ -68,21 +75,22 @@ export function renderMistakes(root) {
   render(
     root,
     html`
-      <h1>
-        ${total} ${plural(total, { one: "ошибка", few: "ошибки", many: "ошибок" })} на повторение
-      </h1>
-      <p>Ответите верно, и вопрос уйдёт из списка.</p>
-      <div class="actions">
-        <button class="button button--primary" data-start>
-          Повторить${total > REVIEW_SIZE && ` первые ${REVIEW_SIZE}`}
-        </button>
-      </div>
+      ${banner({
+        title: `${total} ${plural(total, { one: "ошибка", few: "ошибки", many: "ошибок" })} на повторение`,
+        text: "Ответите верно, и вопрос уйдёт из списка.",
+        actions: html`
+          <button class="button button--primary" data-start>
+            Повторить${total > REVIEW_SIZE && ` первые ${REVIEW_SIZE}`}
+          </button>
+        `,
+      })}
       <h2>По темам</h2>
       ${topicList(
         countByTopic(questions).map(([topic, count]) => ({
           href: `#topic-${topic.id}`,
           name: topic.name,
           score: count,
+          day: topic.day,
         })),
       )}
     `,

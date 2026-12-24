@@ -1,22 +1,13 @@
 /** Термины и таблица неправильных глаголов с поиском. */
 
-import { wordsTable } from "../components/tables.js";
+import { verbsTable } from "../components/tables.js";
 import { IRREGULAR_VERBS, TERMS } from "../content/glossary.js";
 import { find, on } from "../lib/dom.js";
 import { html, render, rich } from "../lib/html.js";
 
-const VERBS_HEAD = ["Первая", "Вторая", "Третья (V3)", "Перевод"];
-
-const verbRows = IRREGULAR_VERBS.map(({ base, past, participle, ru }) => [
-  base,
-  past,
-  participle,
-  ru,
-]);
-
-function verbsTable(query) {
-  const rows = verbRows.filter((row) => row.join(" ").includes(query));
-  if (rows.length) return wordsTable({ head: VERBS_HEAD, rows });
+function searchVerbs(query) {
+  const verbs = IRREGULAR_VERBS.filter((verb) => Object.values(verb).join(" ").includes(query));
+  if (verbs.length) return verbsTable(verbs);
   return html`<p>Такого глагола в списке нет. Возможно, он правильный: добавьте -ed.</p>`;
 }
 
@@ -42,11 +33,11 @@ export function renderBasics(root) {
           placeholder="go или идти"
         />
       </label>
-      <div data-verbs>${verbsTable("")}</div>
+      <div data-verbs>${searchVerbs("")}</div>
     `,
   );
 
   on(root, ".search__input", "input", (_, field) =>
-    render(find(root, "[data-verbs]"), verbsTable(field.value.trim().toLowerCase())),
+    render(find(root, "[data-verbs]"), searchVerbs(field.value.trim().toLowerCase())),
   );
 }

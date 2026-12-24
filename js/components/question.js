@@ -31,9 +31,9 @@ function questionText(question, response) {
 }
 
 /** Кнопки с вариантами. Цифры 1-9 на клавиатуре нажимают их, см. keyboard.js. */
-export function optionButtons(options, { selected, className = "" } = {}) {
+export function optionButtons(options, { selected } = {}) {
   return html`
-    <div class="options ${className}">
+    <div class="options">
       ${options.map(
         (option, i) => html`
           <button
@@ -62,6 +62,17 @@ export const getInputs = (root) => findAll(root, ".question__input");
 export const readInputs = (root) => getInputs(root).map((field) => field.value);
 export const focusFirstInput = (root) => find(root, ".question__input")?.focus();
 
+/** Ход тренировки: results это ответы на уже пройденные вопросы, true значит верно. */
+export const progressStops = (results, total) => html`
+  <div class="stops" aria-hidden="true">
+    ${Array.from({ length: total }, (_, i) => {
+      if (i === results.length) return html`<span class="stops__stop is-current"></span>`;
+      if (i > results.length) return html`<span class="stops__stop"></span>`;
+      return html`<span class="stops__stop ${results[i] ? "is-correct" : "is-wrong"}"></span>`;
+    })}
+  </div>
+`;
+
 export const progressBar = (done, total) => html`
   <div class="progress"><div class="progress__fill" style="width: ${(done / total) * 100}%"></div></div>
 `;
@@ -72,7 +83,7 @@ export const mistakeReview = (items) => html`
     ${items.map(
       ({ question, response }) => html`
         <li>
-          <p class="english">${rich(correctSentence(question))}</p>
+          <p class="review__sentence">${rich(correctSentence(question))}</p>
           <p class="muted">Ваш ответ: ${describeResponse(question, response)}</p>
           <p>${question.explanation}</p>
         </li>

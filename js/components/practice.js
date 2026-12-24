@@ -5,7 +5,13 @@ import { correctSentence, isBlankCorrect, isCorrect, isEmptyResponse } from "../
 import { find, findAll, on } from "../lib/dom.js";
 import { html, render, rich } from "../lib/html.js";
 import { shuffle } from "../lib/utils.js";
-import { focusFirstInput, getInputs, progressBar, questionBody, readInputs } from "./question.js";
+import {
+  focusFirstInput,
+  getInputs,
+  progressStops,
+  questionBody,
+  readInputs,
+} from "./question.js";
 import { summaryTable } from "./tables.js";
 
 /**
@@ -18,6 +24,7 @@ import { summaryTable } from "./tables.js";
  */
 export function runPractice(root, { title, questions, onAnswer, onFinish }) {
   const wrong = [];
+  const results = [];
 
   function showQuestion(index) {
     const question = questions[index];
@@ -33,6 +40,7 @@ export function runPractice(root, { title, questions, onAnswer, onFinish }) {
       answered = true;
 
       const correct = isCorrect(question, response);
+      results.push(correct);
       if (!correct) wrong.push({ question, response });
       onAnswer(question, correct);
 
@@ -45,13 +53,12 @@ export function runPractice(root, { title, questions, onAnswer, onFinish }) {
       render(
         find(root, "[data-feedback]"),
         html`
-          <div class="feedback" role="status">
-            <p>
-              <strong class="${correct ? "is-correct" : "is-wrong"}">
-                ${correct ? "Верно" : "Неверно"}
-              </strong>
+          <div class="feedback feedback--${correct ? "correct" : "wrong"}" role="status">
+            <p class="feedback__verdict ${correct ? "is-correct" : "is-wrong"}">
+              ${correct ? "Верно" : "Неверно"}
             </p>
-            ${!correct && html`<p class="english">${rich(correctSentence(question))}</p>`}
+            ${!correct &&
+            html`<p class="feedback__sentence">${rich(correctSentence(question))}</p>`}
             <p>${question.explanation}</p>
             <div class="actions">
               <button type="button" class="button button--primary" data-next>
@@ -66,6 +73,7 @@ export function runPractice(root, { title, questions, onAnswer, onFinish }) {
       on(root, "[data-next]", "click", goNext);
       on(root, "[data-typo]", "click", () => {
         wrong.pop();
+        results[index] = true;
         onAnswer(question, true);
         goNext();
       });
@@ -75,22 +83,26 @@ export function runPractice(root, { title, questions, onAnswer, onFinish }) {
     render(
       root,
       html`
-        <div class="question-meta">
-          <span>${title}</span><span>${index + 1} из ${questions.length}</span>
-        </div>
-        ${progressBar(index, questions.length)}
-        <form class="sheet">
-          ${questionBody(question, { options: question.options && shuffle(question.options) })}
-          <div data-feedback>
-            ${question.type === "fill" &&
-            html`<button class="button button--primary">Проверить</button>`}
+        <div data-day="${topic.day}">
+          <div class="question-meta">
+            <span>${title}</span><span>${index + 1} из ${questions.length}</span>
           </div>
-        </form>
-        <details class="rule-hint">
-          <summary>Подсмотреть правило</summary>
-          <p class="key-question">${topic.keyQuestion}</p>
-          ${summaryTable(topic.summary)}
-        </details>
+          ${progressStops(results, questions.length)}
+          <form>
+            ${questionBody(question, { options: question.options && shuffle(question.options) })}
+            <div data-feedback>
+              ${question.type === "fill" &&
+              html`<div class="actions">
+                <button class="button button--primary">Проверить</button>
+              </div>`}
+            </div>
+          </form>
+          <details class="rule-hint">
+            <summary>Подсмотреть правило</summary>
+            <p class="key-question">${topic.keyQuestion}</p>
+            ${summaryTable(topic.summary)}
+          </details>
+        </div>
       `,
     );
 

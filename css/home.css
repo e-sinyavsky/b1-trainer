@@ -1,0 +1,85 @@
+/* Главная: схема линий, следующий шаг и темы по дням. */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 24px 56px;
+  padding-block: 12px 20px;
+}
+
+.route-map {
+  display: block;
+  width: 100%;
+}
+
+.route-map__line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 12;
+  stroke-linejoin: round;
+}
+
+.route-map__stop {
+  fill: var(--color-page);
+  stroke: var(--color-text);
+  stroke-width: 3;
+}
+
+.route-map__stop.is-passed {
+  fill: var(--color-text);
+}
+
+.route-map__label {
+  fill: var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.route-map__terminal {
+  fill: var(--color-text);
+}
+
+.route-map__terminal-label {
+  fill: var(--color-page);
+  font-size: 17px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.next-step h2 {
+  margin: 24px 0 6px;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 40px;
+}
+
+.day h2 {
+  padding-top: 14px;
+  border-top: 8px solid var(--line);
+}
+
+.home-extra {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .days,
+  .home-extra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    padding-block: 0;
+  }
+
+  .route-map {
+    max-width: 480px;
+  }
+}

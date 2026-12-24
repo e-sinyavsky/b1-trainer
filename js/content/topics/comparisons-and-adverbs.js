@@ -115,7 +115,7 @@ export default {
               ["excited", "exciting", "в восторге, захватывающий"],
               ["surprised", "surprising", "удивлён, удивительный"],
               ["frightened", "frightening", "испуган, страшный"],
-              ["disappointed", "disappointing", "разочарован, разочаровывающий"],
+              ["disappointed", "disappointing", "разочарован, разочаро\u00ADвывающий"],
               ["confused", "confusing", "сбит с толку, запутанный"],
               ["embarrassed", "embarrassing", "смущён, неловкий"],
               ["relaxed", "relaxing", "расслаблен, расслабляющий"],

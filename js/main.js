@@ -8,7 +8,7 @@ const mistakesCounter = document.getElementById("mistakes-count");
 
 function updateMistakesCounter() {
   const count = getMistakes().length;
-  mistakesCounter.textContent = count ? `(${count})` : "";
+  mistakesCounter.textContent = count || "";
 }
 
 onProgressChange(updateMistakesCounter);

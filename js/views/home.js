@@ -1,4 +1,5 @@
 import { confirmDialog } from "../components/confirm-dialog.js";
+import { routeMap } from "../components/route-map.js";
 import { topicList } from "../components/topic-list.js";
 import {
   DAYS,
@@ -61,72 +62,90 @@ function getNextStep(passedCount) {
 
 function scoreLabel(topicId) {
   const best = getBestScore(topicId);
-  if (best === undefined) return "не начата";
-  return `${isTopicPassed(topicId) ? "✓ " : ""}${best} из ${QUIZ_SIZE}`;
+  if (best === undefined) return html`<span class="visually-hidden">не начата</span>`;
+  return `${best} из ${QUIZ_SIZE}`;
 }
 
 const toListItem = (topic) => ({
   href: `#topic-${topic.id}`,
   name: topic.name,
   gist: topic.gist,
-  english: true,
   score: scoreLabel(topic.id),
   passed: isTopicPassed(topic.id),
 });
 
+function checkItems() {
+  const lastTest = getTestHistory().at(-1);
+  return [
+    {
+      href: "#test",
+      name: "Тест на время",
+      gist: `${testSize} вопроса, ${TEST_MINUTES} минут`,
+      score: lastTest && `${lastTest.right} из ${lastTest.total}`,
+    },
+    {
+      href: "#mistakes",
+      name: "Повторить ошибки",
+      gist: "Верный ответ убирает вопрос из списка",
+      score: getMistakes().length,
+    },
+  ];
+}
+
 export function renderHome(root) {
   const passedCount = TOPICS.filter((topic) => isTopicPassed(topic.id)).length;
   const nextStep = getNextStep(passedCount);
-  const lastTest = getTestHistory().at(-1);
 
   render(
     root,
     html`
-      <h1>Грамматика B1 за 4 дня</h1>
-      <p class="muted">
-        Тема считается пройденной, если верно ${PASS_SCORE} из ${QUIZ_SIZE}. Пройдено ${passedCount}
-        из ${TOPICS.length}.
-      </p>
-
-      <section class="next-step">
-        <h2>${nextStep.title}</h2>
-        <p>${nextStep.text}</p>
-        <div class="actions">
-          <a class="button button--primary" href="${nextStep.href}">${nextStep.action}</a>
+      <div class="hero">
+        <div>
+          <h1>Грамматика B1 за 4 дня</h1>
+          <p class="muted">
+            Пройдено тем: ${passedCount} из ${TOPICS.length}. Для зачёта нужно ${PASS_SCORE} верных
+            из ${QUIZ_SIZE}.
+          </p>
+          <section class="next-step">
+            <h2>${nextStep.title}</h2>
+            <p>${nextStep.text}</p>
+            <div class="actions">
+              <a class="button button--primary" href="${nextStep.href}">${nextStep.action}</a>
+            </div>
+          </section>
         </div>
-      </section>
+        ${routeMap(isTopicPassed)}
+      </div>
 
-      <h2>Перед стартом</h2>
-      ${topicList([
-        {
-          href: "#basics",
-          name: "Основы",
-          gist: "Что такое V3, помощник и -ing. Таблица неправильных глаголов",
-        },
-      ])}
+      <div class="days">
+        ${DAYS.map(
+          ({ day, title }) => html`
+            <section class="day" data-day="${day}">
+              <h2>${title}</h2>
+              ${topicList(TOPICS.filter((topic) => topic.day === day).map(toListItem), {
+                isRoute: true,
+              })}
+            </section>
+          `,
+        )}
+      </div>
 
-      ${DAYS.map(
-        ({ day, title }) => html`
-          <h2>${title}</h2>
-          ${topicList(TOPICS.filter((topic) => topic.day === day).map(toListItem))}
-        `,
-      )}
-
-      <h2>День 4. Проверка</h2>
-      ${topicList([
-        {
-          href: "#test",
-          name: "Тест на время",
-          gist: `${testSize} вопроса, ${TEST_MINUTES} минут`,
-          score: lastTest ? `последний: ${lastTest.right} из ${lastTest.total}` : "не пройден",
-        },
-        {
-          href: "#mistakes",
-          name: "Повторить ошибки",
-          gist: "Верный ответ убирает вопрос из списка",
-          score: getMistakes().length,
-        },
-      ])}
+      <div class="home-extra">
+        <section class="day">
+          <h2>День 4. Проверка</h2>
+          ${topicList(checkItems(), { isRoute: true })}
+        </section>
+        <section class="day">
+          <h2>Перед стартом</h2>
+          ${topicList([
+            {
+              href: "#basics",
+              name: "Основы",
+              gist: "Что такое V3, помощник и -ing. Таблица неправильных глаголов",
+            },
+          ])}
+        </section>
+      </div>
 
       <p class="note">Прогресс хранится в этом браузере.</p>
       <div class="actions">
