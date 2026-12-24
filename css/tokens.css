@@ -1,0 +1,36 @@
+/* Цвета и шрифты. Менять оформление нужно здесь. */
+
+:root {
+  color-scheme: light dark;
+
+  --color-page: #f5f8fc;
+  --color-surface: #fff;
+  --color-text: #1b2436;
+  --color-muted: #566178;
+  --color-border: #d3ddeb;
+  --color-accent: #2346b5;
+  --color-on-accent: #fff;
+  --color-wrong: #bd2b27;
+  --color-correct: #19724a;
+  --color-highlight: #fff0a8;
+
+  --font-ui: "Segoe UI", system-ui, sans-serif;
+  --font-english: Georgia, Cambria, "Times New Roman", serif; /* английские фразы */
+
+  --text-width: 65ch;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page: #12161f;
+    --color-surface: #1a202c;
+    --color-text: #e6eaf2;
+    --color-muted: #a0abbf;
+    --color-border: #323c4f;
+    --color-accent: #93aeff;
+    --color-on-accent: #10162a;
+    --color-wrong: #ff8f86;
+    --color-correct: #72d39f;
+    --color-highlight: #4d4416;
+  }
+}

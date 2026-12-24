@@ -1,0 +1,283 @@
+export default {
+  id: "questions",
+  day: 3,
+  name: "Вопросы: косвенные, tag questions, So do I",
+  gist: "Could you tell me where it is?",
+  keyQuestion: "Вопрос прямой или спрятан внутри фразы?",
+  lesson: {
+    intro: [
+      "Обычный английский вопрос переворачивает слова: сначала помощник (do, is, can), потом человек. Но на экзамене любят случаи, когда переворачивать не нужно.",
+    ],
+    sections: [
+      {
+        title: "Обычный вопрос",
+        text: [
+          "Вопросительное слово, помощник, кто, глагол. Если есть be или can, они сами встают вперёд.",
+        ],
+        examples: [
+          { en: "Where *do you live*?", ru: "Где ты живёшь?" },
+          { en: "How often *does she visit* them?", ru: "Как часто она их навещает?" },
+          { en: "*Can you* swim?", ru: "Ты умеешь плавать?" },
+        ],
+        tables: [
+          {
+            head: ["Слово", "Перевод"],
+            rows: [
+              ["Who?", "Кто?"],
+              ["What?", "Что? Какой?"],
+              ["Which?", "Который из?"],
+              ["Whose?", "Чей?"],
+              ["Where?", "Где? Куда?"],
+              ["When?", "Когда?"],
+              ["Why?", "Почему?"],
+              ["How?", "Как?"],
+              ["How much? How many?", "Сколько?"],
+              ["How long?", "Как долго?"],
+              ["How often?", "Как часто?"],
+              ["How far?", "Как далеко?"],
+              ["What … like?", "Какой он? (What is she like?)"],
+            ],
+          },
+        ],
+      },
+      {
+        title: "Вопрос спрятан внутри фразы",
+        text: [
+          "Вежливые вопросы начинаются с Could you tell me или Do you know. Перевернули уже начало, поэтому дальше порядок слов обычный и нет do.",
+        ],
+        examples: [
+          { en: "Do you know where *he lives*?", ru: "Ты знаешь, где он живёт?" },
+          { en: "Could you tell me where *the station is*?", ru: "Не подскажете, где вокзал?" },
+        ],
+      },
+      {
+        title: "Кто? Что? Когда они сами делают",
+        text: [
+          "Если who или what выполняет действие, помощник не нужен. Проверка: вопрос звучит как «кто сделал?» или «что случилось?».",
+        ],
+        examples: [
+          { en: "Who *called* you?", ru: "Кто тебе звонил?" },
+          { en: "What *happened*?", ru: "Что случилось?" },
+        ],
+      },
+      {
+        title: "Хвостик: не так ли?",
+        text: [
+          "Берём помощника из начала фразы и меняем знак. В начале плюс, в хвостике минус, и наоборот. Если помощника нет, это do, does или did.",
+        ],
+        examples: [
+          { en: "You're Anna, *aren't you*?", ru: "Ты Анна, да?" },
+          { en: "She doesn't eat meat, *does she*?", ru: "Она не ест мясо, так?" },
+          { en: "You live here, *don't you*?", ru: "Ты здесь живёшь, верно?" },
+        ],
+        tables: [
+          {
+            head: ["Начало", "Хвостик"],
+            rows: [
+              ["You are ready,", "aren't you?"],
+              ["He isn't here,", "is he?"],
+              ["She works here,", "doesn't she?"],
+              ["You don't know,", "do you?"],
+              ["They went home,", "didn't they?"],
+              ["You have seen it,", "haven't you?"],
+              ["He can drive,", "can't he?"],
+              ["You will come,", "won't you?"],
+              ["I am late,", "aren't I? (исключение)"],
+              ["Let's go,", "shall we? (исключение)"],
+            ],
+          },
+        ],
+      },
+      {
+        title: "Я тоже: So do I, Neither do I",
+        text: [
+          "Соглашаетесь с плюсом: so. Соглашаетесь с минусом: neither. Помощник берём из фразы собеседника.",
+        ],
+        examples: [
+          { en: "I love pizza. *So do I.*", ru: "Я люблю пиццу. Я тоже." },
+          { en: "I can't swim. *Neither can I.*", ru: "Я не умею плавать. Я тоже." },
+          { en: "I'm tired. *So am I.*", ru: "Я устал. Я тоже." },
+        ],
+        tables: [
+          {
+            head: ["Собеседник говорит", "Я тоже"],
+            rows: [
+              ["I am tired.", "So am I."],
+              ["I like it.", "So do I."],
+              ["I went there.", "So did I."],
+              ["I have seen it.", "So have I."],
+              ["I can swim.", "So can I."],
+              ["I will go.", "So will I."],
+              ["I'm not tired.", "Neither am I."],
+              ["I don't like it.", "Neither do I."],
+              ["I didn't go.", "Neither did I."],
+              ["I haven't seen it.", "Neither have I."],
+              ["I can't swim.", "Neither can I."],
+            ],
+          },
+        ],
+      },
+    ],
+    comparisons: [
+      [
+        { en: "Who *called you*?", ru: "Кто звонил тебе?" },
+        { en: "Who *did you call*?", ru: "Кому звонил ты?" },
+      ],
+    ],
+    mistakes: [
+      {
+        wrong: "Do you know where does he live?",
+        right: "Do you know where he lives?",
+        why: "Вопрос внутри фразы: прямой порядок.",
+      },
+      {
+        wrong: "Who did call you?",
+        right: "Who called you?",
+        why: "Who сам делает, did не нужен.",
+      },
+      {
+        wrong: "You live here, isn't it?",
+        right: "You live here, don't you?",
+        why: "Хвостик повторяет помощника, а не всегда isn't it.",
+      },
+      {
+        wrong: "I can't swim. So can I.",
+        right: "I can't swim. Neither can I.",
+        why: "Согласие с «не»: neither.",
+      },
+    ],
+    steps: [
+      "Есть Could you tell me или Do you know? Прямой порядок слов.",
+      "Who или What сами делают действие? Без do и did.",
+      "Хвостик или So/Neither: найдите помощника в первой фразе и проверьте знак.",
+    ],
+  },
+  summary: {
+    head: ["Ситуация", "Берём", "Пример"],
+    rows: [
+      ["Прямой вопрос", "do / does / did + кто", "Where *does he live*?"],
+      ["Вопрос внутри фразы", "прямой порядок слов", "Do you know where *he lives*?"],
+      ["Кто? Что? (сам делает)", "без do", "Who *called* you?"],
+      ["…, не так ли?", "противоположный знак", "You're Anna, *aren't you*?"],
+      ["Я тоже", "So do I", "I love it. *So do I.*"],
+      ["Я тоже нет", "Neither do I", "I don't know. *Neither do I.*"],
+    ],
+    notes: [
+      "В So … I повторяем вспомогательный глагол из фразы: I can → So can I.",
+      "She doesn't…, does she? Минус в начале, плюс в хвостике.",
+    ],
+  },
+  questions: [
+    {
+      id: "questions-0",
+      type: "choice",
+      text: "Could you tell me ___?",
+      answer: "where the station is",
+      options: ["where the station is", "where is the station", "where does the station"],
+      explanation: "Вопрос спрятан внутри фразы: прямой порядок слов.",
+    },
+    {
+      id: "questions-1",
+      type: "choice",
+      text: "Who ___ you this morning?",
+      answer: "called",
+      options: ["called", "did call", "did called"],
+      explanation: "Who сам выполняет действие, did не нужен.",
+    },
+    {
+      id: "questions-2",
+      type: "choice",
+      text: "You're Anna, ___?",
+      answer: "aren't you",
+      options: ["aren't you", "isn't it", "don't you"],
+      explanation: "Повторяем are с противоположным знаком.",
+    },
+    {
+      id: "questions-3",
+      type: "choice",
+      text: "She doesn't eat meat, ___?",
+      answer: "does she",
+      options: ["does she", "doesn't she", "is she"],
+      explanation: "Начало с минусом, хвостик с плюсом.",
+    },
+    {
+      id: "questions-4",
+      type: "choice",
+      text: "— I love pizza. — ___",
+      answer: "So do I.",
+      options: ["So do I.", "So am I.", "Neither do I."],
+      explanation: "Love в Present Simple, вспомогательный do.",
+    },
+    {
+      id: "questions-5",
+      type: "choice",
+      text: "— I can't swim. — ___",
+      answer: "Neither can I.",
+      options: ["Neither can I.", "So can I.", "Neither do I."],
+      explanation: "Отрицание: neither. Повторяем can.",
+    },
+    {
+      id: "questions-6",
+      type: "choice",
+      text: "Do you know what time ___?",
+      answer: "it starts",
+      options: ["it starts", "does it start", "starts it"],
+      explanation: "Вопрос внутри фразы: без does.",
+    },
+    {
+      id: "questions-7",
+      type: "choice",
+      text: "What ___ in the kitchen? I heard a noise.",
+      answer: "happened",
+      options: ["happened", "did happen", "did it happen"],
+      explanation: "What здесь подлежащее, поэтому без did.",
+    },
+    {
+      id: "questions-8",
+      type: "fill",
+      text: "How often ___ she ___ (visit) her parents?",
+      answers: [["does"], ["visit"]],
+      explanation: "Прямой вопрос: does + глагол без -s.",
+    },
+    {
+      id: "questions-9",
+      type: "choice",
+      text: "— ___ is it from here to the airport? — About 20 km.",
+      answer: "How far",
+      options: ["How far", "How long", "How much"],
+      explanation: "Расстояние: how far.",
+    },
+    {
+      id: "questions-10",
+      type: "choice",
+      text: "You live here, ___?",
+      answer: "don't you",
+      options: ["don't you", "isn't it", "aren't you"],
+      explanation: "Live в Present Simple, помощник do. Знак меняем.",
+    },
+    {
+      id: "questions-11",
+      type: "choice",
+      text: "— I'm tired. — ___",
+      answer: "So am I.",
+      options: ["So am I.", "So do I.", "Neither am I."],
+      explanation: "Повторяем am из фразы. Согласие с плюсом: so.",
+    },
+    {
+      id: "questions-12",
+      type: "choice",
+      text: "They went home, ___?",
+      answer: "didn't they",
+      options: ["didn't they", "don't they", "weren't they"],
+      explanation: "Went это Past Simple, помощник did. Знак меняем.",
+    },
+    {
+      id: "questions-13",
+      type: "choice",
+      text: "— I haven't seen this film. — ___",
+      answer: "Neither have I.",
+      options: ["Neither have I.", "So have I.", "Neither do I."],
+      explanation: "Отрицание и помощник have: neither have I.",
+    },
+  ],
+};

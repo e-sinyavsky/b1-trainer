@@ -1,0 +1,400 @@
+export default {
+  id: "modal",
+  day: 2,
+  name: "Модальные глаголы: must, should, might",
+  gist: "mustn't / don't have to",
+  keyQuestion: "Нельзя, не обязательно, советую или предполагаю?",
+  lesson: {
+    intro: [
+      "Модальные глаголы (must, should, can, might) сами действия не называют. Они показывают отношение: обязан, можно, советую, наверное.",
+      "Хорошая новость: они не меняются. Нет ни -s, ни -ed, и после них глагол без to: she must go.",
+    ],
+    sections: [
+      {
+        title: "Обязан: must и have to",
+        text: [
+          "Оба значат «должен». Must чаще идёт от говорящего или официального правила, have to от обстоятельств. На B1 важнее другое: у must нет прошедшего, поэтому «был должен» это had to.",
+        ],
+        examples: [
+          { en: "I *have to* work on Saturday.", ru: "Мне надо работать в субботу." },
+          { en: "I *had to* wear a uniform at school.", ru: "В школе я должен был носить форму." },
+        ],
+        tables: [
+          {
+            head: ["Время", "Берём", "Пример"],
+            rows: [
+              ["Сейчас", "must, have to", "I have to work today."],
+              ["Сейчас, he или she", "must, has to", "She has to work today."],
+              ["Прошлое", "had to", "I had to work yesterday."],
+              ["Будущее", "will have to", "I will have to work tomorrow."],
+            ],
+          },
+        ],
+      },
+      {
+        title: "Нельзя и не обязательно: самая частая ловушка",
+        text: [
+          "Mustn't это запрет. Don't have to значит «можешь, но не обязан». По смыслу это совсем разные вещи.",
+        ],
+        examples: [
+          { en: "You *mustn't* smoke here.", ru: "Здесь нельзя курить." },
+          {
+            en: "You *don't have to* get up early tomorrow.",
+            ru: "Завтра тебе не обязательно рано вставать.",
+          },
+        ],
+        tables: [
+          {
+            head: ["Фраза", "Смысл", "Пример"],
+            rows: [
+              ["mustn't", "нельзя, запрещено", "You mustn't touch it."],
+              ["can't", "нельзя, правила не разрешают", "You can't park here."],
+              ["isn't allowed to", "не разрешено", "He isn't allowed to go out."],
+              ["couldn't", "было нельзя", "We couldn't use phones at school."],
+              ["don't have to", "не обязательно", "You don't have to pay."],
+              ["don't need to, needn't", "нет необходимости", "You don't need to bring food."],
+              ["didn't have to", "было не обязательно", "I didn't have to wait."],
+            ],
+          },
+        ],
+      },
+      {
+        title: "Совет: should и had better",
+        text: [
+          "Should: «тебе стоит». Had better сильнее: «лучше сделай, иначе будет плохо». Форма всегда had, хотя речь о настоящем. Есть ещё ought to: значит то же, что should, но с to.",
+        ],
+        examples: [
+          { en: "You *should* see a doctor.", ru: "Тебе стоит сходить к врачу." },
+          { en: "You *ought to* rest.", ru: "Тебе следует отдохнуть." },
+          { en: "You*'d better* leave now.", ru: "Тебе лучше уйти сейчас. (иначе опоздаешь)" },
+        ],
+        tables: [
+          {
+            head: ["Фраза", "Смысл", "Пример"],
+            rows: [
+              ["should", "стоит", "You should sleep more."],
+              ["shouldn't", "не стоит", "You shouldn't worry."],
+              ["ought to", "следует", "You ought to call her."],
+              ["had better", "лучше сделай, иначе будет плохо", "You'd better hurry."],
+              ["had better not", "лучше не делай", "You'd better not be late."],
+              ["Why don't you…?", "почему бы тебе не…", "Why don't you ask Anna?"],
+              ["If I were you, I'd…", "на твоём месте я бы…", "If I were you, I'd wait."],
+            ],
+          },
+        ],
+      },
+      {
+        title: "Умею и мог: can, could, be able to",
+        text: [
+          "Can: умею сейчас. Could: умел раньше. После will ставить can нельзя, поэтому берём be able to.",
+        ],
+        examples: [
+          { en: "I *could* swim when I was five.", ru: "Я умел плавать в пять лет." },
+          { en: "She will *be able to* drive soon.", ru: "Скоро она сможет водить." },
+        ],
+        tables: [
+          {
+            head: ["Время", "Берём", "Пример"],
+            rows: [
+              ["Сейчас", "can, am / is / are able to", "I can swim."],
+              ["Раньше умел вообще", "could", "I could swim when I was five."],
+              [
+                "Однажды смог, получилось",
+                "was / were able to, managed to",
+                "The door was locked, but I was able to open it.",
+              ],
+              ["Не смог", "couldn't", "I couldn't open the door."],
+              ["Будущее", "will be able to", "You will be able to speak well."],
+              ["До сих пор", "have been able to", "I haven't been able to sleep."],
+            ],
+          },
+        ],
+      },
+      {
+        title: "Догадка: must be, might be, can't be",
+        text: [
+          "Вы не знаете точно, но делаете вывод. Представьте шкалу уверенности: must be (почти уверен, что да), might be (может быть), can't be (уверен, что нет). May и could здесь значат почти то же, что might.",
+        ],
+        examples: [
+          { en: "She *must be* tired.", ru: "Она наверняка устала." },
+          { en: "It *might rain* later.", ru: "Возможно, позже будет дождь." },
+          { en: "That *can't be* Tom. He's in Spain.", ru: "Это не может быть Том. Он в Испании." },
+        ],
+        tables: [
+          {
+            head: ["Уверенность", "Берём", "Пример"],
+            rows: [
+              ["Почти точно да", "must", "He must be at home. The light is on."],
+              ["Возможно, да", "may, might, could", "He might be at home."],
+              ["Возможно, нет", "may not, might not", "He might not be at home."],
+              ["Почти точно нет", "can't", "He can't be at home. I've just seen him in town."],
+              ["О том, что идёт сейчас", "must, might, can't + be + -ing", "She must be sleeping."],
+            ],
+          },
+        ],
+      },
+      {
+        title: "Просьба, разрешение, предложение",
+        text: [
+          "Чем вежливее, тем дальше от can: could и would мягче, may звучит официально. Shall I…? значит «давайте я…?».",
+        ],
+        examples: [
+          { en: "*Can* I open the window?", ru: "Можно открыть окно?" },
+          { en: "*Could* you help me, please?", ru: "Не могли бы вы мне помочь?" },
+          { en: "*Shall* I close the door?", ru: "Закрыть дверь? (предлагаю сам)" },
+        ],
+        tables: [
+          {
+            head: ["Фраза", "Когда", "Пример"],
+            rows: [
+              ["Can I…?", "прошу разрешения, просто", "Can I use your phone?"],
+              ["Could I…?", "прошу вежливо", "Could I have some water, please?"],
+              ["May I…?", "прошу официально", "May I come in?"],
+              ["Can you…?", "прошу помочь, просто", "Can you help me?"],
+              ["Could you…? Would you…?", "прошу помочь вежливо", "Could you repeat that, please?"],
+              ["Shall I…?", "предлагаю сделать сам", "Shall I carry your bag?"],
+              ["Shall we…?", "предлагаю вместе", "Shall we go?"],
+              ["Would you like…?", "предлагаю что-то", "Would you like some tea?"],
+            ],
+          },
+        ],
+      },
+    ],
+    forms: {
+      head: ["", "Утверждение", "Отрицание", "Вопрос"],
+      rows: [
+        ["can", "I *can go*.", "I *can't go*.", "*Can* you *go*?"],
+        ["should", "I *should go*.", "I *shouldn't go*.", "*Should* I *go*?"],
+        ["must", "I *must go*.", "I *mustn't go*. (нельзя)", "*Must* I *go*?"],
+        [
+          "have to",
+          "I *have to go*. He *has to go*.",
+          "I *don't have to go*. (не обязательно)",
+          "*Do* you *have to go*?",
+        ],
+        ["had to", "I *had to go*.", "I *didn't have to go*.", "*Did* you *have to go*?"],
+        ["might", "I *might go*.", "I *might not go*.", "на B1 почти не встречается"],
+      ],
+    },
+    comparisons: [
+      [
+        { en: "You *mustn't* come.", ru: "Тебе нельзя приходить." },
+        { en: "You *don't have to* come.", ru: "Можешь не приходить, но если хочешь, приходи." },
+      ],
+      [
+        { en: "You *must* be home at ten.", ru: "Ты обязан быть дома в десять." },
+        { en: "You *must* be tired.", ru: "Ты, наверное, устал. (догадка)" },
+      ],
+    ],
+    mistakes: [
+      { wrong: "She must to go.", right: "She must go.", why: "После must нет to." },
+      {
+        wrong: "Yesterday I must work.",
+        right: "Yesterday I had to work.",
+        why: "У must нет прошедшего времени.",
+      },
+      {
+        wrong: "He mustn't be Tom, Tom is in Spain.",
+        right: "He can't be Tom, Tom is in Spain.",
+        why: "Догадка «точно нет»: can't, а не mustn't.",
+      },
+      {
+        wrong: "I will can drive.",
+        right: "I will be able to drive.",
+        why: "Will и can рядом не стоят.",
+      },
+    ],
+    steps: [
+      "Определите смысл одним русским словом: обязан, нельзя, не обязательно, советую, умею, наверное.",
+      "Проверьте время: если это прошлое, подойдут had to или could.",
+      "Если это догадка, выберите степень уверенности: must, might или can't.",
+    ],
+  },
+  summary: {
+    head: ["Ситуация", "Берём", "Пример"],
+    rows: [
+      ["Обязан", "must / have to", "I *have to* work today."],
+      ["Нельзя", "mustn't", "You *mustn't* smoke here."],
+      ["Не обязательно", "don't have to", "You *don't have to* come."],
+      ["Советую", "should / had better", "You *should* rest."],
+      ["Точно да (догадка)", "must be", "He *must be* tired."],
+      ["Возможно", "might / may / could", "It *might* rain."],
+      ["Точно нет (догадка)", "can't be", "It *can't be* true."],
+    ],
+    notes: [
+      "Must не имеет прошедшего: вчера был должен = had to.",
+      "После will нельзя can: will be able to.",
+      "После модальных глагол без to: should go. Исключения: have to, ought to.",
+    ],
+  },
+  questions: [
+    {
+      id: "modal-0",
+      type: "choice",
+      text: "You ___ smoke here. It's a hospital.",
+      answer: "mustn't",
+      options: ["mustn't", "don't have to", "might not"],
+      explanation: "Запрет: mustn't. Don't have to значит «не обязательно».",
+    },
+    {
+      id: "modal-1",
+      type: "choice",
+      text: "Tomorrow is Sunday, so I ___ get up early.",
+      answer: "don't have to",
+      options: ["don't have to", "mustn't", "can't"],
+      explanation: "Не обязательно, но можно, если хочется.",
+    },
+    {
+      id: "modal-2",
+      type: "choice",
+      text: "You look ill. You ___ see a doctor.",
+      answer: "should",
+      options: ["should", "might", "would"],
+      explanation: "Совет: should.",
+    },
+    {
+      id: "modal-3",
+      type: "choice",
+      text: "She's been working for twelve hours. She ___ be tired.",
+      answer: "must",
+      options: ["must", "can't", "mustn't"],
+      explanation: "Уверенная догадка «наверняка»: must be.",
+    },
+    {
+      id: "modal-4",
+      type: "choice",
+      text: "That ___ be Tom. He's in Spain this week.",
+      answer: "can't",
+      options: ["can't", "must", "should"],
+      explanation: "Точно не он: can't be. Mustn't для догадок не берём.",
+    },
+    {
+      id: "modal-5",
+      type: "choice",
+      text: "Take an umbrella. It ___ rain later.",
+      answer: "might",
+      options: ["might", "must", "can't"],
+      explanation: "Возможно, но не точно: might.",
+    },
+    {
+      id: "modal-6",
+      type: "choice",
+      text: "I ___ swim when I was five.",
+      answer: "could",
+      options: ["could", "can", "must"],
+      explanation: "Умел в прошлом: could.",
+    },
+    {
+      id: "modal-7",
+      type: "choice",
+      text: "I ___ wear a uniform at my old school.",
+      answer: "had to",
+      options: ["had to", "must", "have to"],
+      explanation: "Обязанность в прошлом: had to.",
+    },
+    {
+      id: "modal-8",
+      type: "choice",
+      text: "You ___ better leave now, or you'll be late.",
+      answer: "had",
+      options: ["had", "have", "should"],
+      explanation: "Had better: сильный совет «лучше бы тебе». Форма всегда had.",
+    },
+    {
+      id: "modal-9",
+      type: "choice",
+      text: "After the course she will ___ drive.",
+      answer: "be able to",
+      options: ["be able to", "can", "could"],
+      explanation: "Два модальных рядом не ставим: will be able to.",
+    },
+    {
+      id: "modal-10",
+      type: "choice",
+      text: "You look ill. You ___ to see a doctor.",
+      answer: "ought",
+      options: ["ought", "should", "must"],
+      explanation: "После пропуска стоит to: ought to. Should и must идут без to.",
+    },
+    {
+      id: "modal-11",
+      type: "choice",
+      text: "She ___ be at home, but I'm not sure.",
+      answer: "may",
+      options: ["may", "must", "can't"],
+      explanation: "I'm not sure: может быть. May здесь как might.",
+    },
+    {
+      id: "modal-12",
+      type: "choice",
+      text: "My sister ___ play the piano very well.",
+      answer: "can",
+      options: ["can", "may", "must"],
+      explanation: "Умеет: can.",
+    },
+    {
+      id: "modal-13",
+      type: "choice",
+      text: "You look cold. ___ I close the window?",
+      answer: "Shall",
+      options: ["Shall", "Would", "Do"],
+      explanation: "Предлагаю сделать сам: Shall I…?",
+    },
+    {
+      id: "modal-14",
+      type: "choice",
+      text: "___ you help me with this bag, please?",
+      answer: "Could",
+      options: ["Could", "Should", "May"],
+      explanation: "Вежливая просьба: Could you…? С you may не ставим.",
+    },
+    {
+      id: "modal-15",
+      type: "choice",
+      text: "We ___ better not wake the baby.",
+      answer: "had",
+      options: ["had", "should", "would"],
+      explanation: "Had better not: лучше не делать.",
+    },
+    {
+      id: "modal-16",
+      type: "choice",
+      text: "If you miss the last bus, you will ___ take a taxi.",
+      answer: "have to",
+      options: ["have to", "must", "should"],
+      explanation: "После will нельзя must: will have to.",
+    },
+    {
+      id: "modal-17",
+      type: "choice",
+      text: "You ___ bring any food, but you can if you want.",
+      answer: "don't need to",
+      options: ["don't need to", "mustn't", "can't"],
+      explanation: "You can if you want: не обязательно, а не запрещено.",
+    },
+    {
+      id: "modal-18",
+      type: "choice",
+      text: "She isn't answering her phone. She ___ be sleeping.",
+      answer: "might",
+      options: ["might", "can't", "mustn't"],
+      explanation: "Возможно, спит: might be + -ing.",
+    },
+    {
+      id: "modal-19",
+      type: "choice",
+      text: "The door was locked, but in the end we ___ open it.",
+      answer: "were able to",
+      options: ["were able to", "could", "can"],
+      explanation: "Один раз получилось: was / were able to. Could значит «умел вообще».",
+    },
+    {
+      id: "modal-20",
+      type: "choice",
+      text: "___ you have to wear a uniform at school?",
+      answer: "Do",
+      options: ["Do", "Are", "Must"],
+      explanation: "Have to строит вопрос через do.",
+    },
+  ],
+};

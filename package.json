@@ -1,0 +1,13 @@
+{
+  "name": "b1-trainer",
+  "private": true,
+  "description": "Тренажёр английской грамматики уровня B1",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "python -m http.server 8000 --bind 127.0.0.1",
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

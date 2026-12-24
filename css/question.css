@@ -1,0 +1,196 @@
+/* Задания: карточка вопроса, ответы, пояснение, разбор ошибок. */
+
+/* Лист тетради: красная линия полей, синие чернила, красная ручка учителя */
+
+.sheet {
+  position: relative;
+  margin-top: 14px;
+  padding: 26px 24px 26px 46px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px 12px 12px 4px;
+  background: var(--color-surface);
+}
+
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 28px;
+  width: 1px;
+  background: var(--color-wrong);
+  opacity: 0.45;
+}
+
+.question-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.question-meta > :last-child {
+  white-space: nowrap;
+}
+
+.progress {
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.progress__fill {
+  height: 100%;
+  background: var(--color-accent);
+}
+
+.question__instruction {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.question__text {
+  max-width: none;
+  margin: 8px 0 18px;
+  font: 23px/1.75 var(--font-english);
+}
+
+.question__gap {
+  display: inline-block;
+  min-width: 3.4em;
+  border-bottom: 2px solid var(--color-accent);
+  line-height: 1.3;
+}
+
+.question__input {
+  width: 9.5em;
+  max-width: 100%;
+  padding: 2px 4px;
+  border: 0;
+  border-bottom: 2px solid var(--color-accent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  line-height: 1.3;
+}
+
+.question__input:focus-visible {
+  outline: 0;
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  box-shadow: 0 1px 0 var(--color-accent);
+}
+
+.question__input.is-correct {
+  border-color: currentcolor;
+  color: var(--color-correct);
+}
+
+.question__input.is-wrong {
+  border-color: currentcolor;
+  color: var(--color-wrong);
+  text-decoration: line-through;
+}
+
+/* Варианты ответа */
+
+.options {
+  display: grid;
+  gap: 9px;
+}
+
+.option {
+  display: flex;
+  gap: 12px;
+  font-family: var(--font-english);
+  font-size: 19px;
+  text-align: left;
+}
+
+.option kbd {
+  color: var(--color-muted);
+  font: 14px/1.9 var(--font-ui);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option.is-selected {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.option.is-correct {
+  border-color: var(--color-correct);
+  box-shadow: inset 0 0 0 1px var(--color-correct);
+  color: var(--color-correct);
+}
+
+.option.is-wrong {
+  border-color: var(--color-wrong);
+  box-shadow: inset 0 0 0 1px var(--color-wrong);
+  color: var(--color-wrong);
+  text-decoration: line-through;
+}
+
+.options--plain {
+  max-width: 560px;
+}
+
+.options--plain .option {
+  font-family: inherit;
+  font-size: 17px;
+}
+
+/* Пояснение и подсказка */
+
+.feedback {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.rule-hint {
+  margin-top: 18px;
+}
+
+.rule-hint summary {
+  padding: 6px 0;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Разбор ошибок и история тестов */
+
+.review {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.review p {
+  margin-bottom: 4px;
+}
+
+@media (max-width: 520px) {
+  .sheet {
+    padding: 20px 16px 20px 30px;
+  }
+
+  .sheet::before {
+    left: 16px;
+  }
+
+  .question__text {
+    font-size: 20px;
+  }
+}

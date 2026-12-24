@@ -1,0 +1,224 @@
+/* Общие блоки: кнопки, списки тем, таблицы, диалог, поиск. */
+
+/* Кнопки */
+
+.button {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--color-accent);
+}
+
+.button--primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.button--primary:hover {
+  filter: brightness(1.08);
+}
+
+.button--link {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Совет на главной */
+
+.next-step {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.next-step h2 {
+  margin-top: 0;
+}
+
+.next-step p {
+  margin-bottom: 0;
+}
+
+/* Список тем */
+
+.topic-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.topic-list__link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--color-border);
+  color: inherit;
+  text-decoration: none;
+}
+
+.topic-list__link:hover .topic-list__name {
+  color: var(--color-accent);
+}
+
+.topic-list__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.topic-list__name {
+  display: block;
+  font-weight: 600;
+}
+
+.topic-list__gist {
+  display: block;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.topic-list__score {
+  color: var(--color-muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.topic-list__score.is-passed {
+  color: var(--color-correct);
+  font-weight: 600;
+}
+
+/* Таблицы */
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table-scroll--words {
+  margin-block: 16px;
+}
+
+.table {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+
+.table th,
+.table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.table--summary td:nth-child(2) {
+  font-weight: 600;
+}
+
+.table--summary td:nth-child(3) {
+  font-family: var(--font-english);
+}
+
+.table--forms {
+  min-width: 520px;
+}
+
+.table--forms td:not(:first-child) {
+  font-family: var(--font-english);
+}
+
+.table--words td {
+  padding-block: 7px;
+}
+
+.table--words td:not(.is-russian) {
+  font-family: var(--font-english);
+}
+
+.table--words td:first-child:not(.is-russian) {
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .table th,
+  .table td {
+    padding: 9px 10px;
+  }
+
+  .table--words td {
+    padding-block: 7px;
+  }
+}
+
+/* Диалог подтверждения */
+
+.dialog {
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+/* Поиск */
+
+.search {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.search__input {
+  max-width: 100%;
+  margin-left: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+}
+
+/* Путь в разделе «Что выбрать?» */
+
+.breadcrumbs {
+  padding-left: 20px;
+  color: var(--color-muted);
+}

@@ -1,0 +1,91 @@
+/** Повторение вопросов, на которые пользователь ответил неверно. */
+
+import { runPractice } from "../components/practice.js";
+import { mistakeReview } from "../components/question.js";
+import { topicList } from "../components/topic-list.js";
+import { REVIEW_SIZE } from "../config.js";
+import { getTopicOf } from "../content/index.js";
+import { on } from "../lib/dom.js";
+import { html, render } from "../lib/html.js";
+import { plural, shuffle } from "../lib/utils.js";
+import { getMistakes, recordAnswer } from "../state/progress.js";
+
+function countByTopic(questions) {
+  const counts = new Map();
+  for (const question of questions) {
+    const topic = getTopicOf(question);
+    counts.set(topic, (counts.get(topic) ?? 0) + 1);
+  }
+  return [...counts].sort(([, a], [, b]) => b - a);
+}
+
+function renderEmpty(root) {
+  render(
+    root,
+    html`
+      <h1>Ошибок нет</h1>
+      <p>Здесь появятся вопросы, на которые вы ответите неверно в темах и в тесте.</p>
+      <div class="actions"><a class="button button--primary" href="#home">К темам</a></div>
+    `,
+  );
+}
+
+function renderResult(root, total, right, wrong) {
+  const left = getMistakes().length;
+  render(
+    root,
+    html`
+      <h1>Исправлено ${right} из ${total}</h1>
+      <p>${left ? `Осталось в списке: ${left}.` : "Список ошибок пуст."}</p>
+      <div class="actions">
+        <a class="button button--primary" href="#home">К темам</a>
+        ${left > 0 && html`<button class="button" data-again>К списку ошибок</button>`}
+      </div>
+      ${wrong.length > 0 && [html`<h2>Ещё не получилось</h2>`, mistakeReview(wrong)]}
+    `,
+  );
+  on(root, "[data-again]", "click", () => renderMistakes(root));
+}
+
+function startReview(root) {
+  const questions = shuffle(getMistakes().slice(0, REVIEW_SIZE));
+  runPractice(root, {
+    title: "Повторение ошибок",
+    questions,
+    onAnswer: (question, correct) => recordAnswer(question.id, correct),
+    onFinish: (right, wrong) => renderResult(root, questions.length, right, wrong),
+  });
+}
+
+export function renderMistakes(root) {
+  const questions = getMistakes();
+  const total = questions.length;
+  if (!total) {
+    renderEmpty(root);
+    return;
+  }
+
+  render(
+    root,
+    html`
+      <h1>
+        ${total} ${plural(total, { one: "ошибка", few: "ошибки", many: "ошибок" })} на повторение
+      </h1>
+      <p>Ответите верно, и вопрос уйдёт из списка.</p>
+      <div class="actions">
+        <button class="button button--primary" data-start>
+          Повторить${total > REVIEW_SIZE && ` первые ${REVIEW_SIZE}`}
+        </button>
+      </div>
+      <h2>По темам</h2>
+      ${topicList(
+        countByTopic(questions).map(([topic, count]) => ({
+          href: `#topic-${topic.id}`,
+          name: topic.name,
+          score: count,
+        })),
+      )}
+    `,
+  );
+  on(root, "[data-start]", "click", () => startReview(root));
+}
